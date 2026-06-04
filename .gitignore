@@ -4,6 +4,9 @@ __pycache__/
 *.pyo
 *.pyd
 .pytest_cache/
+.pytest_tmp/
+pytest-cache-files*/
+tmpxsgv_uz3/
 .vscode/
 .idea/
 Thumbs.db

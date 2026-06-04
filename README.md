@@ -73,6 +73,7 @@ Observacao de rastreabilidade:
 
 - `pandas`: leitura, tratamento e diagnostico do dataset.
 - `scikit-learn`: vetorizacao TF-IDF, modelos Logistic Regression, metricas e split.
+- `streamlit`: interface web para demonstracao visual do classificador.
 - `pytest`: testes unitarios.
 
 ## 7) Estrutura de pastas
@@ -90,6 +91,7 @@ analise_discurso_politico_ml/
     discurso_ml.py
   tests/
     test_discurso_ml.py
+  app.py
   pytest.ini
   terminal.py
   treinar.py
@@ -148,6 +150,26 @@ O usuario digita um texto e recebe:
 - `tom_diplomatico`
 - `prioridade_diplomatica`
 - confiancas de cada previsao
+
+## Interface Web
+
+Para executar a interface visual:
+
+```bash
+streamlit run app.py
+```
+
+No Windows, usando o ambiente virtual do projeto:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Antes de abrir a interface, treine o modelo:
+
+```powershell
+python treinar.py
+```
 
 ## 12) Testes
 
@@ -238,3 +260,93 @@ diplomatica. O sistema inclui tratamento de dados, validacao de classes, avaliac
 accuracy/classification report/matriz de confusao, persistencia de modelo e interface
 de terminal para demonstracao. Os resultados sao reproduziveis por seed fixa e
 rastreaveis por relatorio JSON de metricas.
+
+## Como rodar o projeto
+
+### 1. Entrar na pasta do projeto
+
+```powershell
+cd C:\Users\maxom\Documents\Playground\python\analise_discurso_politico_ml
+```
+
+### 2. Criar ambiente virtual, se ainda nao existir
+
+```powershell
+python -m venv .venv
+```
+
+### 3. Ativar o ambiente virtual
+
+```powershell
+.\.venv\Scripts\activate
+```
+
+Se preferir nao ativar o ambiente, use `.\.venv\Scripts\python.exe` no lugar de `python`
+nos comandos abaixo.
+
+### 4. Instalar dependencias
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 5. Gerar ou atualizar o dataset base
+
+```powershell
+python scripts\gerar_dataset_base.py
+```
+
+### 6. Validar o dataset
+
+```powershell
+python scripts\debug_dataset.py
+```
+
+### 7. Treinar o modelo
+
+```powershell
+python treinar.py
+```
+
+Esse comando gera ou atualiza:
+
+- `models/modelo_discurso.pkl`
+- `models/metricas_treino.json`
+
+### 8. Executar no terminal
+
+```powershell
+python terminal.py
+```
+
+### 9. Executar a interface web
+
+```powershell
+streamlit run app.py
+```
+
+Ou, sem ativar o ambiente virtual:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Depois abra no navegador:
+
+```text
+http://localhost:8501
+```
+
+### 10. Rodar os testes
+
+```powershell
+python -m pytest -q
+```
+
+### Sequencia recomendada para apresentacao
+
+```powershell
+python scripts\debug_dataset.py
+python treinar.py
+streamlit run app.py
+```
